@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find the clearest two-hour nighttime weather window across eight Texas locations.">
+<title>Texas After Dark</title>
+<style>
+:root{color-scheme:dark;--base:#0b151c;--surface:#12232b;--ink:#f3f6ed;--soft:#b8cbc8;--mint:#a5edc9;--line:#2b454b;--sand:#ffd094}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 74% -12%,#223d42 0%,transparent 48%),var(--base);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:38px 22px 56px}header{position:relative;overflow:hidden;padding:14px 0 35px}h1,h2,p{margin:0}h1{font:500 clamp(3.05rem,9vw,7.1rem)/.95 Georgia,serif;letter-spacing:-.07em;margin:14px 0 20px;position:relative;z-index:1}.kicker{color:var(--mint);font:700 .83rem/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}.intro{color:var(--soft);max-width:48ch;position:relative;z-index:1}.orbits{position:absolute;right:5%;top:-59px;width:300px;height:300px;transform:rotate(-18deg);opacity:.58}.orbits ellipse{fill:none;stroke:#5b897f;stroke-width:1}.orbits circle{fill:var(--mint)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:16px 0}button{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:10px 13px;font:600 .95rem system-ui;cursor:pointer;min-height:43px}button:hover{border-color:var(--mint)}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button[aria-pressed=true]{color:#0b201b;background:var(--mint);border-color:var(--mint)}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}.tiles button{text-align:left;display:grid;gap:3px}.tiles small{font-weight:450;opacity:.83}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:23px;min-width:0}.best{background:radial-gradient(ellipse at 94% 0%,#294840,transparent 57%),var(--surface)}.big{font:500 clamp(1.85rem,4.6vw,3.15rem)/1.12 Georgia,serif;margin:9px 0 4px}.details,.muted,footer{color:var(--soft)}.note{padding-top:14px}.legend{margin-top:15px;background:#0d1a23;border-radius:8px;padding:10px 12px;color:var(--sand)}.rows{display:grid;gap:0;margin-top:8px}.row{display:grid;grid-template-columns:1fr auto;gap:2px 15px;align-items:center;padding:10px 1px;border-bottom:1px solid var(--line)}.row span{grid-column:1;font-size:.9rem;color:var(--soft)}.row strong.score{grid-column:2;grid-row:1 / 3;color:var(--mint);font-family:ui-monospace,monospace}.runway{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(73px,1fr));gap:4px}.hour{border-top:3px solid var(--mint);border-radius:3px;background:#0c1b22;padding:9px 7px;display:grid;font-size:.81rem;line-height:1.42}.hour span{color:var(--soft)}.hour[data-band=mid]{border-color:#e0bc7c}.hour[data-band=low]{border-color:#cc8991}.links{display:flex;gap:14px;flex-wrap:wrap}footer{padding-top:19px;font-size:.88rem}a{color:var(--mint)}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:700px){main{padding:22px 14px 38px}header{padding-bottom:26px}.orbits{right:-94px;top:-77px}.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.panel{padding:17px}.toolbar{align-items:flex-start}.big{font-size:2.1rem}}
+.plotWrap{margin-top:23px;padding:20px}.plotTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.plotTop h2{font:500 1.55rem Georgia,serif}.mode,.nightPicker{display:flex;gap:6px;flex-wrap:wrap}.mode button,.nightPicker button{min-height:40px;padding:6px 10px}.nightPicker{margin-top:12px}.chart{margin-top:12px}.chart svg{display:block;width:100%;height:auto;max-height:280px}.chartKey{color:var(--soft);font-size:.88rem;margin-top:4px}.chart text{font-size:13px;font-family:system-ui,sans-serif}.chart text.mobileTick{display:none}@media(max-width:500px){.plotWrap{padding:14px}.chart text{font-size:16px}.chart text.mobileTick{display:inline}.chart text.desktopTick{display:none}}
+.trail-section{padding:24px;margin-top:25px;border-top:2px solid #c9965b}.trail-top{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}.daybox{padding:13px 15px;border-radius:10px;background:#1d322e;border:1px solid #36534a}.daybox strong{color:var(--mint)}.trailControls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:16px 0}.trailControls select{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:8px 10px;font:600 .95rem system-ui;border-radius:8px;min-height:43px}.trailControls label{display:grid;gap:3px;font-size:.87rem;color:var(--soft)}.trailList{display:grid;gap:10px}.trailItem{border:1px solid var(--line);background:#102027;border-radius:10px;padding:11px 13px}.trailItem summary{cursor:pointer;display:grid;gap:4px;grid-template-columns:1fr auto;align-items:center}.trailItem summary::-webkit-details-marker{display:none}.trailItem summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}.trName:before{content:'+';color:var(--sand);margin-right:6px}.trailItem[open] .trName:before{content:'−'}.trailItem .trailWhere{color:var(--soft);font-size:.86rem}.trMiles{color:var(--sand);font:700 .93rem ui-monospace,monospace;text-align:right}.bar-bg{height:5px;background:#2c4343;border-radius:8px;overflow:hidden;grid-column:1 / -1;margin-top:2px}.bar-fill{display:block;background:#e7bd82;height:100%;border-radius:8px}.trailInfo{margin-top:9px;color:var(--soft)}.trailInfo .detailLine{color:var(--mint);font-size:.92rem;margin-bottom:3px}.trailInfo a{display:inline-block;margin-top:7px}.trFoot{margin-top:10px;color:var(--soft);font-size:.88rem}@media(max-width:700px){.trail-section{padding:15px}.trail-top{grid-template-columns:1fr;gap:11px}}
+
+/* One pass on page load. Decorative only; controls never wait for it. */
+header{isolation:isolate;min-height:244px}
+header .kicker{position:relative;z-index:1}
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 64%,#a65a3c44,transparent 62%);opacity:0}
+.sky-intro{position:absolute;width:min(56%,540px);height:auto;right:0;bottom:0;z-index:-1;pointer-events:none;opacity:.88;mask-image:linear-gradient(to right,transparent 1%,#000 26%);}
+@media(max-width:700px){header{min-height:194px}.sky-intro{width:310px;right:-35px;bottom:0;opacity:.44}}
+@media(prefers-reduced-motion:no-preference){
+ header::before{animation:dusk 1.42s ease-out both}
+ .sky-intro .moon{animation:moonrise 1.2s cubic-bezier(.2,.7,.2,1) both}
+ .sky-intro .stars{animation:arrive .85s .26s ease-out both}
+ .sky-intro .constellation,.sky-intro .trail-glow{stroke-dasharray:1;animation:trace 1s .3s ease-out both}
+}
+@keyframes dusk{from{opacity:1} to{opacity:0}}
+@keyframes moonrise{from{opacity:.13;transform:translateY(19px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arrive{from{opacity:.12}to{opacity:1}}
+@keyframes trace{from{stroke-dashoffset:1;opacity:.22}to{stroke-dashoffset:0;opacity:1}}
+.toolbar-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.geo-note{margin:-9px 0 13px;color:var(--soft);font-size:.87rem}@media(max-width:510px){.toolbar-actions button{font-size:.82rem;padding:7px 9px}}</style>
+</head>
+<body><main>
+<header>
+<svg class="sky-intro" viewBox="0 0 500 260" aria-hidden="true">
+<defs>
+<radialGradient id="moonlight"><stop stop-color="#e9d5a7" stop-opacity=".32"/><stop offset="1" stop-color="#e9d5a7" stop-opacity="0"/></radialGradient>
+<linearGradient id="hills" x2="0" y2="1"><stop stop-color="#48756d"/><stop offset="1" stop-color="#253f43"/></linearGradient>
+</defs>
+<g class="moon"><circle cx="365" cy="82" r="64" fill="url(#moonlight)"/><path d="M380 51 A32 32 0 1 0 397 101 A29 29 0 0 1 380 51Z" fill="#ffe2aa"/></g>
+<path class="constellation" d="M85 118 147 73 200 91 256 41 M200 91 236 126 289 111" fill="none" stroke="#79af9f" stroke-width="1" pathLength="1"/>
+<g class="stars" fill="#cfeedd">
+<circle cx="85" cy="118" r="2.2"/><circle cx="147" cy="73" r="3"/><circle cx="200" cy="91" r="2.5"/><circle cx="256" cy="41" r="2"/><circle cx="236" cy="126" r="1.8"/><circle cx="289" cy="111" r="2.3"/><circle cx="449" cy="53" r="2.2"/><circle cx="456" cy="132" r="1.4"/><circle cx="412" cy="145" r="1.6"/><circle cx="120" cy="28" r="1.7"/><circle cx="329" cy="25" r="1.4"/>
+<path d="M320 148v12m-6-6h12M277 61v8m-4-4h8M427 82v10m-5-5h10" stroke="#e8d1a4" stroke-width="1.1" fill="none"/>
+</g>
+<path d="M0 240 58 224 118 236 190 195 238 202 281 167 318 188 349 170 403 202 454 183 500 192V260H0Z" fill="url(#hills)"/>
+<path d="M0 260 102 225 173 246 257 222 301 240 359 212 420 218 470 206 500 218V260Z" fill="#254148" opacity=".9"/>
+<path class="trail-glow" d="M328 246 Q365 228 400 236T478 222" fill="none" stroke="#e5bd86" stroke-width="1.5" stroke-linecap="round" pathLength="1"/>
+</svg>
+<p class="kicker">Field guide / Lone Star skies</p>
+<h1>Texas After Dark</h1>
+<p class="intro">Eight places. The next three nights. Find a two-hour break in the clouds without hopping between weather apps.</p>
+</header>
+<div class="toolbar"><div><p class="kicker">Choose a location</p><p class="details" id="fresh" role="status">Getting forecast…</p></div><div class="toolbar-actions"><button id="geo" aria-describedby="geo-note">Use my location</button><button id="refresh">Refresh forecast</button></div></div>
+<p id="geo-note" class="geo-note" role="status">Optional: uses an approximate location for your local forecast. Those coordinates go to Open-Meteo and aren’t stored by this site.</p>
+<div id="places" class="tiles" aria-label="Texas locations"></div>
+<div class="grid">
+<section class="panel best" aria-labelledby="pick"><p class="kicker">Best weather window</p><h2 class="big" id="pick" aria-live="polite">Getting forecast…</h2><p id="metrics" class="details"></p><p id="warning" class="legend" hidden></p><div class="runway" id="hourly" aria-label="Hourly conditions for the recommended night"></div></section>
+<section class="panel" aria-labelledby="compare"><p class="kicker">Across three nights</p><h2 class="big" id="compare">Night by night</h2><div class="rows" id="nights"></div></section>
+</div>
+<section class="panel plotWrap" aria-labelledby="plotTitle">
+<div class="plotTop"><h2 id="plotTitle">Night weather trace</h2>
+<div class="mode" aria-label="Chart metric"><button data-m="cloud" aria-pressed="true">Cloud</button><button data-m="rain" aria-pressed="false">Rain</button><button data-m="gust" aria-pressed="false">Gusts</button></div></div>
+<div id="nightPicker" class="nightPicker" aria-label="Select forecast night"></div>
+<div id="chart" class="chart" role="img" aria-live="polite" aria-label="Waiting for hourly forecast"></div>
+<p id="chartKey" class="chartKey"></p>
+</section>
+<section class="panel trail-section" aria-labelledby="trail-title">
+<div class="trail-top"><div><p class="kicker">Before dark / Texas trail guide</p><h2 class="big" id="trail-title">Walk it by daylight.</h2><p class="details">Real routes, sourced from park and city guides. Compare distances, then tap a trail to see the terrain and route details.</p></div>
+<div class="daybox"><strong id="day-title">Daylight weather</strong><p class="details" id="day-weather" role="status">Loading forecast…</p><small>Forecast for the selected weather location, not a trail report.</small></div></div>
+<div class="trailControls">
+<button id="areaTrails" aria-pressed="true">Selected area</button><button id="allTrails" aria-pressed="false">All Texas</button>
+<label>Trail length<select id="trailLength"><option value="all">All lengths</option><option value="short">Up to 2 mi</option><option value="long">Over 2 mi</option></select></label>
+</div>
+<p id="trailCount" class="trFoot" role="status"></p>
+<div id="trailList" class="trailList"></div>
+<p class="trFoot">Bars share a 10-mile scale and show the listed distance. For one-way trails, budget for the return. Check hours, closures and any required permit before heading out. Clear skies do not indicate after-hours access.</p>
+</section>
+<footer>
+<p>Weather score favors less cloud cover, then lower rain chances and lighter gusts. It excludes daylight and the hour closest to sunset and sunrise where available. It does not account for moonlight, light pollution, park hours or safety alerts.</p>
+<p class="links note"><a href="https://open-meteo.com/en/docs">Forecast data: Open-Meteo</a><a href="https://www.weather.gov/">Official alerts: National Weather Service</a></p>
+</footer>
+</main><script src="model.js"></script><script src="trails.js"></script><script src="app.js"></script></body></html>
