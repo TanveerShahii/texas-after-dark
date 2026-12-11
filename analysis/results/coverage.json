@@ -1,0 +1,50 @@
+[
+  {
+    "city": "Austin",
+    "raw_hours": 17568,
+    "night_hours_expected": 7205,
+    "night_hours_loaded": 7205
+  },
+  {
+    "city": "Inks Lake",
+    "raw_hours": 17568,
+    "night_hours_expected": 7205,
+    "night_hours_loaded": 7205
+  },
+  {
+    "city": "Dallas",
+    "raw_hours": 17568,
+    "night_hours_expected": 7206,
+    "night_hours_loaded": 7206
+  },
+  {
+    "city": "Houston",
+    "raw_hours": 17568,
+    "night_hours_expected": 7196,
+    "night_hours_loaded": 7196
+  },
+  {
+    "city": "Corpus Christi",
+    "raw_hours": 17568,
+    "night_hours_expected": 7205,
+    "night_hours_loaded": 7205
+  },
+  {
+    "city": "Amarillo",
+    "raw_hours": 17568,
+    "night_hours_expected": 7129,
+    "night_hours_loaded": 7129
+  },
+  {
+    "city": "Fort Davis",
+    "raw_hours": 17568,
+    "night_hours_expected": 7156,
+    "night_hours_loaded": 7156
+  },
+  {
+    "city": "El Paso",
+    "raw_hours": 17568,
+    "night_hours_expected": 7181,
+    "night_hours_loaded": 7181
+  }
+]

@@ -1,0 +1,25 @@
+scenario,city,nights,clear_nights,clear_pct,rank
+baseline,El Paso,731,541,74.0,1
+baseline,Fort Davis,731,540,73.9,2
+baseline,Dallas,731,434,59.4,3
+baseline,Amarillo,731,433,59.2,4
+baseline,Inks Lake,731,433,59.2,4
+baseline,Austin,731,413,56.5,5
+baseline,Houston,731,395,54.0,6
+baseline,Corpus Christi,731,387,52.9,7
+relaxed,El Paso,731,605,82.8,1
+relaxed,Fort Davis,731,599,81.9,2
+relaxed,Amarillo,731,544,74.4,3
+relaxed,Dallas,731,511,69.9,4
+relaxed,Inks Lake,731,506,69.2,5
+relaxed,Austin,731,499,68.3,6
+relaxed,Corpus Christi,731,488,66.8,7
+relaxed,Houston,731,476,65.1,8
+strict,Fort Davis,731,404,55.3,1
+strict,El Paso,731,387,52.9,2
+strict,Dallas,731,291,39.8,3
+strict,Houston,731,285,39.0,4
+strict,Inks Lake,731,278,38.0,5
+strict,Austin,731,255,34.9,6
+strict,Corpus Christi,731,231,31.6,7
+strict,Amarillo,731,210,28.7,8

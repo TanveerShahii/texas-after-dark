@@ -2,6 +2,8 @@
 
 [Open the live demo](https://austin-sky-window.sociablebuttercup7.chatgpt.site)
 
+**Advanced Python + SQL case study:** [Two years of Texas night weather](analysis/README.md).
+
 A Texas weather and walking-trail dashboard. Compare three nights of forecast conditions at eight locations, find a two-hour window for stargazing, and look up nearby daytime trails.
 
 ## What it shows

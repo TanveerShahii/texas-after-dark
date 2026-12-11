@@ -1,0 +1,49 @@
+scenario,city,year,nights,clear_nights,clear_pct,rank
+baseline,El Paso,2024,366,280,76.5,1
+baseline,Fort Davis,2024,366,278,76.0,2
+baseline,Amarillo,2024,366,227,62.0,3
+baseline,Dallas,2024,366,224,61.2,4
+baseline,Inks Lake,2024,366,218,59.6,5
+baseline,Austin,2024,366,209,57.1,6
+baseline,Houston,2024,366,201,54.9,7
+baseline,Corpus Christi,2024,366,190,51.9,8
+baseline,Fort Davis,2025,365,262,71.8,1
+baseline,El Paso,2025,365,261,71.5,2
+baseline,Inks Lake,2025,365,215,58.9,3
+baseline,Dallas,2025,365,210,57.5,4
+baseline,Amarillo,2025,365,206,56.4,5
+baseline,Austin,2025,365,204,55.9,6
+baseline,Corpus Christi,2025,365,197,54.0,7
+baseline,Houston,2025,365,194,53.2,8
+relaxed,El Paso,2024,366,310,84.7,1
+relaxed,Fort Davis,2024,366,298,81.4,2
+relaxed,Amarillo,2024,366,276,75.4,3
+relaxed,Dallas,2024,366,262,71.6,4
+relaxed,Inks Lake,2024,366,251,68.6,5
+relaxed,Austin,2024,366,250,68.3,6
+relaxed,Corpus Christi,2024,366,235,64.2,7
+relaxed,Houston,2024,366,234,63.9,8
+relaxed,Fort Davis,2025,365,301,82.5,1
+relaxed,El Paso,2025,365,295,80.8,2
+relaxed,Amarillo,2025,365,268,73.4,3
+relaxed,Inks Lake,2025,365,255,69.9,4
+relaxed,Corpus Christi,2025,365,253,69.3,5
+relaxed,Austin,2025,365,249,68.2,6
+relaxed,Dallas,2025,365,249,68.2,6
+relaxed,Houston,2025,365,242,66.3,7
+strict,Fort Davis,2024,366,210,57.4,1
+strict,El Paso,2024,366,194,53.0,2
+strict,Houston,2024,366,154,42.1,3
+strict,Inks Lake,2024,366,152,41.5,4
+strict,Dallas,2024,366,149,40.7,5
+strict,Austin,2024,366,132,36.1,6
+strict,Corpus Christi,2024,366,120,32.8,7
+strict,Amarillo,2024,366,109,29.8,8
+strict,Fort Davis,2025,365,194,53.2,1
+strict,El Paso,2025,365,193,52.9,2
+strict,Dallas,2025,365,142,38.9,3
+strict,Houston,2025,365,131,35.9,4
+strict,Inks Lake,2025,365,126,34.5,5
+strict,Austin,2025,365,123,33.7,6
+strict,Corpus Christi,2025,365,111,30.4,7
+strict,Amarillo,2025,365,101,27.7,8
